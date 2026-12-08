@@ -1,0 +1,135 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f8fafc;
+  background: #090a0f;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(99, 102, 241, .12), transparent 28rem),
+    radial-gradient(circle at 80% 90%, rgba(56, 189, 248, .08), transparent 30rem),
+    #090a0f;
+}
+
+button { font: inherit; }
+
+.calculator-shell {
+  width: min(94vw, 760px);
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) 0;
+  justify-content: center;
+  background: rgba(18, 19, 26, .96);
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 28px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, .48);
+  overflow: hidden;
+  transition: grid-template-columns .28s ease;
+}
+
+.calculator-shell.show-history { grid-template-columns: minmax(320px, 430px) 300px; }
+
+.calculator { padding: 24px; }
+
+.calculator-header,
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calculator-header h1 { margin: 2px 0 0; font-size: 18px; }
+.eyebrow { margin: 0; color: #777a89; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  color: #c8cad4;
+  background: #20212a;
+  cursor: pointer;
+}
+
+.display {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 18px 8px 24px;
+  overflow: hidden;
+}
+
+.expression {
+  min-height: 24px;
+  color: #7f8291;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.result {
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(52px, 10vw, 76px);
+  font-weight: 300;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+.key {
+  height: 72px;
+  border: 1px solid rgba(255, 255, 255, .035);
+  border-radius: 18px;
+  color: #f7f7fb;
+  background: #242630;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .025);
+  font-size: 21px;
+  cursor: pointer;
+  transition: transform .08s ease, background .12s ease;
+}
+
+.key:hover { background: #2d2f3a; }
+.key:active { transform: scale(.95); }
+.key:focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+.key-muted { color: #cfd1dc; background: #30323d; }
+.key-op { color: #b9c2ff; background: #363952; }
+.key-equals { color: #fff; background: #6772dc; }
+.key-equals:hover { background: #7782e7; }
+.key-wide { grid-column: span 2; }
+
+.history-panel {
+  min-width: 300px;
+  border-left: 1px solid rgba(255, 255, 255, .07);
+  background: #15161d;
+  overflow: hidden;
+}
+
+.history-header { height: 72px; padding: 0 20px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.history-header h2 { margin: 0; font-size: 15px; }
+.text-button { border: 0; color: #9699aa; background: none; cursor: pointer; }
+.history-list { max-height: 548px; overflow-y: auto; padding: 8px 20px 20px; }
+.history-empty { color: #686b79; text-align: center; margin-top: 40px; }
+.history-item { padding: 16px 4px; border-bottom: 1px solid rgba(255,255,255,.05); text-align: right; cursor: pointer; }
+.history-expression { color: #777a89; font-size: 13px; }
+.history-result { margin-top: 5px; color: #f8fafc; font-size: 22px; }
+
+@media (max-width: 760px) {
+  .calculator-shell { width: 100%; min-height: 100vh; border: 0; border-radius: 0; grid-template-columns: 1fr 0; }
+  .calculator-shell.show-history { position: relative; grid-template-columns: 1fr 0; }
+  .history-panel { position: fixed; inset: 0 0 0 auto; width: min(86vw, 320px); transform: translateX(100%); transition: transform .28s ease; }
+  .calculator-shell.show-history .history-panel { transform: translateX(0); box-shadow: -20px 0 60px rgba(0,0,0,.5); }
+  .calculator { min-height: 100vh; display: flex; flex-direction: column; }
+  .display { flex: 1; min-height: 130px; }
+  .key { height: min(10vh, 72px); }
+}
